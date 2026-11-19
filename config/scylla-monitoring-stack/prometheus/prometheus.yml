@@ -84,6 +84,12 @@ scrape_configs:
         regex: "(.*)"
         target_label: __address__
         replacement: "${1}:9101"
+      # Hosts on 10.0.200.0/24 run node_exporter on the default port 9100
+      # rather than the containerized 9101 mapping from node_exporter/scylla.yml.
+      - source_labels: [instance]
+        regex: "(10\\.0\\.200\\.[0-9]+)"
+        target_label: __address__
+        replacement: "${1}:9100"
   - job_name: manager_agent
     honor_labels: false
     file_sd_configs:

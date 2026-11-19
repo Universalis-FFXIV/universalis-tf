@@ -30,6 +30,18 @@ scrape_configs:
     static_configs:
       - targets:
           - "10.0.1.19:9180"
+  - job_name: "ScyllaDB 6"
+    static_configs:
+      - targets:
+          - "10.0.200.4:9180"
+  - job_name: "ScyllaDB 7"
+    static_configs:
+      - targets:
+          - "10.0.200.5:9180"
+  - job_name: "ScyllaDB 8"
+    static_configs:
+      - targets:
+          - "10.0.200.6:9180"
   - job_name: "Redis Master"
     static_configs:
       - targets:
@@ -133,3 +145,6 @@ scrape_configs:
           - "10.0.1.18:9101"
           - "10.0.1.19:9101"
           - "10.0.200.2:9100"
+          - "10.0.200.4:9100"
+          - "10.0.200.5:9100"
+          - "10.0.200.6:9100"
