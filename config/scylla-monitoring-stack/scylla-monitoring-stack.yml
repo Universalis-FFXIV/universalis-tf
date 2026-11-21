@@ -146,7 +146,7 @@ services:
           - "node.labels.scylla-manager-db.data == true"
 
   amanager:
-    image: scylladb/scylla-manager:3.4.2
+    image: scylladb/scylla-manager:3.13.0@sha256:ff9242eb1bbb82ddddbefd20a3d41af8a0bb29419d38e5ad4538f075452cd17e
     networks:
       - scylla-monitoring-stack
     volumes:

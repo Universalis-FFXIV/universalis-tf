@@ -10,18 +10,6 @@ scrape_configs:
     static_configs:
       - targets:
           - "tempo:3200"
-  - job_name: "ScyllaDB 1"
-    static_configs:
-      - targets:
-          - "10.0.1.7:9180"
-  - job_name: "ScyllaDB 2"
-    static_configs:
-      - targets:
-          - "10.0.1.8:9180"
-  - job_name: "ScyllaDB 3"
-    static_configs:
-      - targets:
-          - "10.0.1.9:9180"
   - job_name: "ScyllaDB 4"
     static_configs:
       - targets:
@@ -132,9 +120,6 @@ scrape_configs:
           - "10.0.1.4:9100"
           - "10.0.1.5:9100"
           - "10.0.1.6:9100"
-          - "10.0.1.7:9101"
-          - "10.0.1.8:9101"
-          - "10.0.1.9:9101"
           - "10.0.1.10:9100"
           - "10.0.1.11:9100"
           - "10.0.1.12:9100"
