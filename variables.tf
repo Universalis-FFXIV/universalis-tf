@@ -17,6 +17,7 @@ variable "mogboard_pubkey" {
   description = "The public key to use to authenticate to Mogboard servers."
 }
 
-variable "local_ip" {
-  description = "Your local IP, to connect to the servers over SSH."
+variable "ssh_source_cidrs" {
+  type        = list(string)
+  description = "Source CIDRs allowed to connect to the Swarm hosts over SSH."
 }

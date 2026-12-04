@@ -67,7 +67,7 @@ http:
           requestHeaderName: CF-Connecting-IP
     global-max-inflightreq:
       inFlightReq:
-        amount: 8000
+        amount: 6000
     rate-limit:
       rateLimit:
         average: 25

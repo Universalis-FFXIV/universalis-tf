@@ -32,7 +32,7 @@ resource "hcloud_firewall" "swarm_firewall" {
     direction  = "in"
     protocol   = "tcp"
     port       = "22"
-    source_ips = [var.local_ip]
+    source_ips = var.ssh_source_cidrs
   }
 
   // Docker Swarm
@@ -410,156 +410,6 @@ output "swarm_worker_12_ip" {
   value = hcloud_server.swarm_worker_12.ipv4_address
 }
 
-resource "hcloud_server" "scylla_1" {
-  name               = "scylla-1"
-  server_type        = "ccx23"
-  image              = "docker-ce"
-  location           = "hel1"
-  keep_disk          = true
-  ssh_keys           = [hcloud_ssh_key.swarm_ssh.id]
-  delete_protection  = true
-  rebuild_protection = true
-  backups            = true
-
-  network {
-    network_id = hcloud_network.network.id
-    ip         = "10.0.1.7"
-  }
-
-  public_net {
-    ipv4_enabled = true
-    ipv6_enabled = false
-  }
-
-  depends_on = [
-    hcloud_network_subnet.subnet
-  ]
-}
-
-resource "hcloud_server" "scylla_2" {
-  name               = "scylla-2"
-  server_type        = "ccx23"
-  image              = "docker-ce"
-  location           = "hel1"
-  keep_disk          = true
-  ssh_keys           = [hcloud_ssh_key.swarm_ssh.id]
-  delete_protection  = true
-  rebuild_protection = true
-  backups            = true
-
-  network {
-    network_id = hcloud_network.network.id
-    ip         = "10.0.1.8"
-  }
-
-  public_net {
-    ipv4_enabled = true
-    ipv6_enabled = false
-  }
-
-  depends_on = [
-    hcloud_network_subnet.subnet
-  ]
-}
-
-resource "hcloud_server" "scylla_3" {
-  name               = "scylla-3"
-  server_type        = "ccx23"
-  image              = "docker-ce"
-  location           = "hel1"
-  keep_disk          = true
-  ssh_keys           = [hcloud_ssh_key.swarm_ssh.id]
-  delete_protection  = true
-  rebuild_protection = true
-  backups            = true
-
-  network {
-    network_id = hcloud_network.network.id
-    ip         = "10.0.1.9"
-  }
-
-  public_net {
-    ipv4_enabled = true
-    ipv6_enabled = false
-  }
-
-  depends_on = [
-    hcloud_network_subnet.subnet
-  ]
-}
-
-resource "hcloud_server" "scylla_4" {
-  name               = "scylla-4"
-  server_type        = "ccx23"
-  image              = "docker-ce"
-  location           = "hel1"
-  keep_disk          = true
-  ssh_keys           = [hcloud_ssh_key.swarm_ssh.id]
-  delete_protection  = true
-  rebuild_protection = true
-  backups            = true
-
-  network {
-    network_id = hcloud_network.network.id
-    ip         = "10.0.1.18"
-  }
-
-  public_net {
-    ipv4_enabled = true
-    ipv6_enabled = false
-  }
-
-  depends_on = [
-    hcloud_network_subnet.subnet
-  ]
-}
-
-resource "hcloud_server" "scylla_5" {
-  name               = "scylla-5"
-  server_type        = "ccx23"
-  image              = "docker-ce"
-  location           = "hel1"
-  keep_disk          = true
-  ssh_keys           = [hcloud_ssh_key.swarm_ssh.id]
-  delete_protection  = true
-  rebuild_protection = true
-  backups            = true
-
-  network {
-    network_id = hcloud_network.network.id
-    ip         = "10.0.1.19"
-  }
-
-  public_net {
-    ipv4_enabled = true
-    ipv6_enabled = false
-  }
-
-  depends_on = [
-    hcloud_network_subnet.subnet
-  ]
-}
-
-output "scylla_1_ip" {
-  value = hcloud_server.scylla_1.ipv4_address
-}
-
-output "scylla_2_ip" {
-  value = hcloud_server.scylla_2.ipv4_address
-}
-
-output "scylla_3_ip" {
-  value = hcloud_server.scylla_3.ipv4_address
-}
-
-output "scylla_4_ip" {
-  value = hcloud_server.scylla_4.ipv4_address
-}
-
-output "scylla_5_ip" {
-  value = hcloud_server.scylla_5.ipv4_address
-}
-
 # Volumes for the website and API databases
 resource "hcloud_volume" "website_db" {
   name              = "website-db"
@@ -577,46 +427,6 @@ resource "hcloud_volume" "api_db" {
   delete_protection = true
 }
 
-resource "hcloud_volume" "api_db_1" {
-  name              = "api-db-1"
-  location          = "hel1"
-  size              = 400
-  format            = "xfs"
-  delete_protection = true
-}
-
-resource "hcloud_volume" "api_db_2" {
-  name              = "api-db-2"
-  location          = "hel1"
-  size              = 400
-  format            = "xfs"
-  delete_protection = true
-}
-
-resource "hcloud_volume" "api_db_3" {
-  name              = "api-db-3"
-  location          = "hel1"
-  size              = 400
-  format            = "xfs"
-  delete_protection = true
-}
-
-resource "hcloud_volume" "api_db_4" {
-  name              = "api-db-4"
-  location          = "hel1"
-  size              = 200
-  format            = "xfs"
-  delete_protection = true
-}
-
-resource "hcloud_volume" "api_db_5" {
-  name              = "api-db-5"
-  location          = "hel1"
-  size              = 200
-  format            = "xfs"
-  delete_protection = true
-}
-
 resource "hcloud_volume" "metrics_db" {
   name              = "metrics-db"
   location          = "hel1"
@@ -628,36 +438,6 @@ resource "hcloud_volume" "metrics_db" {
 resource "hcloud_volume_attachment" "website_db_ref" {
   volume_id = hcloud_volume.website_db.id
   server_id = hcloud_server.swarm_worker_1.id
-  automount = true
-}
-
-resource "hcloud_volume_attachment" "api_db_1_ref" {
-  volume_id = hcloud_volume.api_db_1.id
-  server_id = hcloud_server.scylla_1.id
-  automount = true
-}
-
-resource "hcloud_volume_attachment" "api_db_2_ref" {
-  volume_id = hcloud_volume.api_db_2.id
-  server_id = hcloud_server.scylla_2.id
-  automount = true
-}
-
-resource "hcloud_volume_attachment" "api_db_3_ref" {
-  volume_id = hcloud_volume.api_db_3.id
-  server_id = hcloud_server.scylla_3.id
-  automount = true
-}
-
-resource "hcloud_volume_attachment" "api_db_4_ref" {
-  volume_id = hcloud_volume.api_db_4.id
-  server_id = hcloud_server.scylla_4.id
-  automount = true
-}
-
-resource "hcloud_volume_attachment" "api_db_5_ref" {
-  volume_id = hcloud_volume.api_db_5.id
-  server_id = hcloud_server.scylla_5.id
   automount = true
 }
 
@@ -740,10 +520,5 @@ resource "hcloud_firewall_attachment" "swarm_firewall_ref" {
     hcloud_server.swarm_worker_10.id,
     hcloud_server.swarm_worker_11.id,
     hcloud_server.swarm_worker_12.id,
-    hcloud_server.scylla_1.id,
-    hcloud_server.scylla_2.id,
-    hcloud_server.scylla_3.id,
-    hcloud_server.scylla_4.id,
-    hcloud_server.scylla_5.id
   ]
 }
